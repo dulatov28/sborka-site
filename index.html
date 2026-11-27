@@ -624,11 +624,30 @@
     border-radius: var(--radius-lg);
   }
   .browser-frame {
+    display: block;
+    text-decoration: none;
     border-radius: var(--radius);
     overflow: hidden;
     border: 1px solid var(--line);
     background: #0E0F1F;
     box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .browser-frame:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.45);
+  }
+  .browser-open {
+    color: var(--code-accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
   .browser-bar {
     display: flex;
@@ -1380,15 +1399,15 @@
         </div>
 
         <article class="case-featured">
-          <div class="browser-frame">
+          <a class="browser-frame" href="examples/ps-club/index.html" target="_blank" rel="noopener" aria-label="Открыть живой пример сайта PS-клуба The SPOT в новой вкладке">
             <div class="browser-bar">
               <span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="browser-url">ps-club · index.html</span>
-              <span>38 КБ</span>
+              <span class="browser-url">examples/ps-club/</span>
+              <span class="browser-open">Открыть ↗</span>
             </div>
             <!-- Превью реального проекта из Ps-Club -->
             <img class="browser-img" src="assets/ps-club-preview.png" alt="Обложка сайта PS-клуба «Второй игрок» (The SPOT): PlayStation 5 по часам, 1P и 2P" width="1200" height="630" loading="lazy">
-          </div>
+          </a>
 
           <div class="case-body">
             <span class="case-badge">● Реальный кейс</span>
@@ -1409,6 +1428,11 @@
               <li>GitLab CI / Netlify</li>
               <li>Mobile Callbar</li>
             </ul>
+
+            <div class="case-actions">
+              <a class="btn btn-primary btn-sm" href="examples/ps-club/index.html" target="_blank" rel="noopener">Открыть живой сайт ↗</a>
+              <a class="btn btn-ghost btn-sm" href="#contacts">Хочу такой же</a>
+            </div>
 
             <details class="case-details">
               <summary>Что под капотом (инженерный разбор)</summary>

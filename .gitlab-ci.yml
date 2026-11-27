@@ -2,7 +2,7 @@ pages:
   stage: deploy
   script:
     - mkdir -p public
-    - cp -r index.html assets public/
+    - cp -r index.html assets examples public/
   artifacts:
     paths:
       - public

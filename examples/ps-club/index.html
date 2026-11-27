@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='5' width='11' height='22' rx='3' fill='%232D45EE'/%3E%3Crect x='17' y='5' width='11' height='22' rx='3' fill='%23E4392E'/%3E%3C/svg%3E">
+<!-- seo:start -->
+<!-- Пока на сайте тестовые данные, поисковики его не индексируют. Удалите эту строку, когда название, адрес и телефон станут настоящими -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="PS-клуб «The SPOT» в Алматы: PlayStation 5 по часам, VIP-комната, ночные пакеты. г. Алматы, ул. Примерная, д. 1, каждый день с 12:00 до 08:00.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:title" content="PS-клуб «The SPOT» — Алматы">
+<meta property="og:description" content="PlayStation 5 по часам, VIP-комната и ночные пакеты в Алматы. г. Алматы, ул. Примерная, д. 1, каждый день с 12:00 до 08:00.">
+<!-- Если подключите свой домен, поменяйте адрес картинки на https://ваш-домен/og-image.png -->
+<meta property="og:url" content="https://vtoroy-igrok.netlify.app/">
+<meta property="og:image" content="https://vtoroy-igrok.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EntertainmentBusiness",
+  "name": "The SPOT",
+  "description": "PS-клуб в Алматы: PlayStation 5 по часам, VIP-комната, ночные пакеты.",
+  "telephone": "+7 700 000-00-00",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Алматы",
+    "streetAddress": "ул. Примерная, д. 1",
+    "addressCountry": "KZ"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "12:00",
+    "closes": "08:00"
+  }],
+  "paymentAccepted": "Наличные, банковская карта, Kaspi QR"
+}
+</script>
+<!-- seo:end -->
+<title>PS-клуб «The SPOT» — Алматы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&display=optional">
+<style>
+  /* Layout: split-screen на двоих. P1 синий (общий зал), P2 красный (VIP), всё в одной колонке 1120px */
+  :root {
+    --bg: #F3F4F9;
+    --surface: #FFFFFF;
+    --fg: #16182F;
+    --muted: #5A5E7B;
+    --line: #DADDEA;
+    --p1: #2D45EE;
+    --p2: #E4392E;
+    --on-accent: #FFFFFF;
+    --frame: #16182F;
+    --frame-ink: #F3F4F9;
+    --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E0F1F;
+      --surface: #171930;
+      --fg: #ECEEFA;
+      --muted: #9C9FBE;
+      --line: #2B2E4C;
+      --p1: #6A7EFF;
+      --p2: #FF6357;
+      --on-accent: #0B0C19;
+      --frame: #05060F;
+      --frame-ink: #ECEEFA;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E0F1F;
+    --surface: #171930;
+    --fg: #ECEEFA;
+    --muted: #9C9FBE;
+    --line: #2B2E4C;
+    --p1: #6A7EFF;
+    --p2: #FF6357;
+    --on-accent: #0B0C19;
+    --frame: #05060F;
+    --frame-ink: #ECEEFA;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { overflow-x: clip; }
+  .wrap {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--p1); outline-offset: 3px; border-radius: 6px; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Шапка ---------- */
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding-block: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+  .brand-mark { display: inline-flex; gap: 3px; }
+  .brand-mark i { display: block; width: 11px; height: 18px; border-radius: 3px; background: var(--p1); }
+  .brand-mark i + i { background: var(--p2); }
+  .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 500; }
+  .nav a { color: var(--muted); text-decoration: none; padding-block: 4px; }
+  .nav a:hover { color: var(--fg); }
+  .header-phone {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 720px) { .header-phone { display: none; } }
+
+  /* ---------- Первый экран ---------- */
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding-block: 40px 80px;
+  }
+  .hero-text { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .hero h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); }
+  .hero h1 em { font-style: normal; color: var(--p2); }
+  .lead { font-size: 1.125rem; color: var(--muted); max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+  .hero-note {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+  }
+  .hero-note:hover { color: var(--fg); }
+  .hero-note b { color: var(--fg); font-weight: 600; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font: 600 1rem/1.2 var(--font-body);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--p1); color: var(--on-accent); }
+  .btn-ghost { border-color: var(--line); color: var(--fg); background: transparent; }
+  .btn-ghost:hover { border-color: var(--fg); }
+  .btn .num-text { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Экран, разделённый на двух игроков */
+  .screen {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 16 / 10;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 22px;
+    background: var(--frame);
+    overflow: hidden;
+  }
+  .half {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px 58px;
+    border-radius: 18px 18px 4px 4px;
+    overflow: hidden;
+    color: var(--on-accent);
+  }
+  .half::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 6px);
+    pointer-events: none;
+  }
+  .half--p1 { background: var(--p1); }
+  .half--p2 { background: var(--p2); }
+  .half > * { position: relative; }
+  .half .tag { font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.12em; }
+  .half .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 11vw, 8rem); line-height: 0.9; }
+  .half .state {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(0.75rem, 1.5vw, 1rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  /* Мигает три раза и останавливается: движение не дольше 5 секунд (WCAG 2.2.2) */
+  .pulse { animation: pulse 1.4s ease-in-out 3; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .hud {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--frame);
+    color: var(--frame-ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud b { font-weight: 600; }
+
+  @media (max-width: 880px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; padding-block: 16px 56px; }
+  }
+
+  /* ---------- Разделы ---------- */
+  .section { padding-block: clamp(56px, 8vw, 96px); }
+  .section-head { display: flex; flex-direction: column; gap: 12px; max-width: 42em; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); }
+  .section-head p { font-size: 1.05rem; color: var(--muted); }
+
+  /* Зал */
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px 24px;
+  }
+  .stats li { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 2px solid var(--fg); min-width: 0; }
+  .stats b {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats span { color: var(--muted); font-size: 0.95rem; }
+
+  /* Фото. Пока снимков нет, стоят места под них */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+  .photo { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .photo img,
+  .photo-slot {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+  .photo-slot {
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    border: 1.5px dashed var(--line);
+    background: repeating-linear-gradient(135deg, var(--surface) 0 12px, var(--bg) 12px 24px);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .photo figcaption { font-size: 0.9rem; color: var(--muted); }
+
+  .games { display: grid; grid-template-columns: 240px 1fr; gap: 20px 40px; margin-top: 64px; }
+  .games h3 { font-size: 1.25rem; }
+  .games-intro { display: flex; flex-direction: column; gap: 10px; }
+  .games-intro p { color: var(--muted); font-size: 0.95rem; }
+  .games dl { margin: 0; border-top: 1px solid var(--line); }
+  .game-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 4px 24px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .game-row dt { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .game-row dd { margin: 0; min-width: 0; }
+
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: 1fr; gap: 24px; margin-top: 44px; }
+    .gallery .photo img,
+    .gallery .photo-slot { aspect-ratio: 16 / 9; }
+    .games { grid-template-columns: 1fr; margin-top: 48px; }
+    .game-row { grid-template-columns: 1fr; }
+  }
+
+  /* Прайс */
+  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .zone {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .zone--p1 { --zone: var(--p1); }
+  .zone--p2 { --zone: var(--p2); }
+  .zone-head { display: flex; flex-direction: column; gap: 6px; }
+  .zone-head h3 { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; }
+  .zone-head h3::before { content: ""; flex: none; width: 11px; height: 18px; border-radius: 3px; background: var(--zone); }
+  .zone-spec { color: var(--muted); font-size: 0.95rem; }
+
+  .table-scroll { overflow-x: auto; }
+  .prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .prices th, .prices td { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .prices tr:last-child th, .prices tr:last-child td { border-bottom: 0; }
+  .prices thead th { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 0; }
+  .prices thead th:not(:first-child), .prices td { text-align: right; padding-left: 16px; }
+  .prices small { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .prices tbody th { font-weight: 500; white-space: nowrap; }
+  .prices td { font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
+  .prices .night th, .prices .night td { padding-top: 16px; }
+  .prices .night td { color: var(--zone); }
+
+  .price-extra { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 56px; margin-top: 56px; }
+  .price-extra h3 { font-size: 1.15rem; margin-bottom: 12px; }
+  .price-extra > div { min-width: 0; }
+  .leaders { list-style: none; margin: 0; padding: 0; }
+  .leaders li { display: flex; align-items: baseline; gap: 10px; padding-block: 10px; }
+  .leaders li > span:first-child { min-width: 0; }
+  .leaders .dots { flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+  .leaders b { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rules { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 0.95rem; }
+  .rules li::marker { color: var(--p1); }
+  .rules b { color: var(--fg); font-weight: 600; }
+
+  @media (max-width: 820px) {
+    .zones, .price-extra { grid-template-columns: 1fr; }
+    .zone { padding: 20px; }
+  }
+
+  /* Правила и вопросы */
+  .faq { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+  .faq > div { display: flex; flex-direction: column; gap: 6px; padding-block: 18px; border-top: 1px solid var(--line); min-width: 0; }
+  .faq dt { font-weight: 600; font-size: 1.05rem; }
+  .faq dd { margin: 0; color: var(--muted); }
+  @media (max-width: 760px) { .faq { grid-template-columns: 1fr; } }
+
+  /* Контакты */
+  .section--contacts { background: var(--surface); border-top: 1px solid var(--line); }
+  .contacts { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px 64px; align-items: start; }
+  .contacts-main { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+  .contacts-main h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); }
+  .contacts-main .photo { width: 100%; max-width: 460px; }
+  .contacts-main .photo-slot { background: repeating-linear-gradient(135deg, var(--bg) 0 12px, var(--surface) 12px 24px); }
+  .address { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; }
+  .muted { color: var(--muted); }
+  .contacts-info { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .contacts-info > div { display: flex; flex-direction: column; gap: 6px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .contacts-info dt { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .contacts-info dd { margin: 0; font-size: 1.05rem; }
+  .phone-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .phone { font-family: var(--font-mono); font-weight: 600; font-size: 1.3rem; text-decoration: none; font-variant-numeric: tabular-nums; }
+  .copy {
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font: 500 0.85rem/1.2 var(--font-body);
+    cursor: pointer;
+  }
+  .copy:hover { border-color: var(--fg); }
+  .contacts-info .btn { align-self: flex-start; }
+  @media (max-width: 820px) { .contacts { grid-template-columns: 1fr; } }
+
+  /* Подвал */
+  .site-footer { background: var(--surface); }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 24px 32px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  /* Панель связи внизу экрана на телефоне */
+  .callbar { display: none; }
+  .callbar-note { display: none; }
+  @media (max-width: 720px) {
+    .page { padding-bottom: 76px; }
+    .callbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 10px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .callbar .btn { padding-inline: 12px; }
+    /* Бесплатный Netlify ставит свой значок в правый нижний угол: под кнопками оставляем для него полосу */
+    .host-badge .page { padding-bottom: 140px; }
+    .host-badge .callbar { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+    .host-badge .callbar-note {
+      display: block;
+      position: absolute;
+      left: max(16px, env(safe-area-inset-left, 0px));
+      bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pulse { animation: none; }
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page" lang="ru">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" id="top" aria-label="The SPOT, на главную">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        The SPOT
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#hall">Зал</a>
+        <a href="#prices">Цены</a>
+        <a href="#rules">Правила</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+77000000000" data-goal="call">+7 (700) 000-00-00</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="eyebrow">PS-клуб · Алматы, ул. Примерная, д. 1</p>
+          <h1>Бери <em>друга</em>. Геймпады уже заряжены.</h1>
+          <p class="lead">Восемь PlayStation 5, телевизоры до 75 дюймов и по четыре геймпада на каждую приставку. Работаем каждый день с 12:00 до 08:00.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="tel:+77000000000" data-goal="call">Позвонить:&nbsp;<span class="num-text">+7 (700) 000-00-00</span></a>
+            <a class="btn btn-ghost" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20забронировать%20место" target="_blank" rel="noopener" data-goal="whatsapp">Написать в WhatsApp</a>
+          </div>
+          <a class="hero-note" href="#prices">Час днём от <b data-price-ref="hall-day-1h">1 500 ₸</b>, вечером от <b data-price-ref="hall-eve-1h">2 000 ₸</b> · <span style="white-space: nowrap">весь прайс</span></a>
+        </div>
+
+        <div class="screen" aria-hidden="true">
+          <div class="half half--p1">
+            <span class="tag">1P</span>
+            <span class="num">1</span>
+            <span class="state">Готов</span>
+          </div>
+          <div class="half half--p2">
+            <span class="tag">2P</span>
+            <span class="num">2</span>
+            <span class="state pulse">Ждём тебя</span>
+          </div>
+          <div class="hud">
+            <span>1 час днём</span>
+            <b data-price-ref="hall-day-1h">1 500 ₸</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hall">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Что в зале</h2>
+          <p>Общий зал на семь мест и отдельная VIP-комната. Игры уже установлены, аккаунты настроены, ничего не нужно скачивать.</p>
+        </div>
+
+        <ul class="stats">
+          <li><b>8</b><span>приставок PlayStation 5: семь в общем зале, одна в VIP-комнате</span></li>
+          <li><b>75″</b><span>телевизор в VIP-комнате, в общем зале по 55″ на каждом месте</span></li>
+          <li><b>4</b><span>геймпада DualSense на каждую приставку, третий и четвёртый бесплатно</span></li>
+          <li><b>40+</b><span>популярных игр на каждой приставке: FIFA, UFC, Mortal Kombat и другие</span></li>
+        </ul>
+
+        <!-- Фото: замените <div class="photo-slot">…</div> на <img src="photos/hall.jpg" alt="Общий зал"> -->
+        <div class="gallery">
+          <figure class="photo">
+            <div class="photo-slot">Фото общего зала</div>
+            <figcaption>Общий зал: 7 мест с телевизорами 55″</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="photo-slot">Фото VIP-комнаты</div>
+            <figcaption>VIP-комната: телевизор 75″ и диван на 6 человек</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="photo-slot">Фото бара</div>
+            <figcaption>Бар у ресепшена: напитки и снеки</figcaption>
+          </figure>
+        </div>
+
+        <div class="games">
+          <div class="games-intro">
+            <h3>Во что играем</h3>
+            <p>Часть списка. Полный каталог спросите у администратора.</p>
+          </div>
+          <dl>
+            <div class="game-row"><dt>Спорт</dt><dd>FIFA (EA Sports FC) · UFC 5 · NBA 2K · eFootball</dd></div>
+            <div class="game-row"><dt>Файтинги</dt><dd>Mortal Kombat 1 · Mortal Kombat 11 · Tekken 8</dd></div>
+            <div class="game-row"><dt>Хиты клуба</dt><dd>GTA V · Call of Duty · Need for Speed Unbound</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Цены правьте только в таблицах ниже (ячейки с data-price): строка под кнопками и экран на первом экране берут цену отсюда -->
+    <section class="section" id="prices">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Прайс-лист</h2>
+          <p>Цена за одну приставку, а не за человека. Вчетвером за одним экраном платите как за одного.</p>
+        </div>
+
+        <div class="zones">
+          <article class="zone zone--p1">
+            <header class="zone-head">
+              <h3>Общий зал</h3>
+              <p class="zone-spec">7 мест · PS5 · телевизор 55″ · до 4 человек на место</p>
+            </header>
+            <div class="table-scroll">
+              <table class="prices">
+                <thead>
+                  <tr>
+                    <th scope="col">Время</th>
+                    <th scope="col">Днём<small>будни 12:00–17:00</small></th>
+                    <th scope="col">Вечером<small>после 17:00, выходные и праздники</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1 час</th><td data-price="hall-day-1h">1 500 ₸</td><td data-price="hall-eve-1h">2 000 ₸</td></tr>
+                  <tr><th scope="row">3 часа</th><td data-price="hall-day-3h">4 000 ₸</td><td data-price="hall-eve-3h">5 500 ₸</td></tr>
+                  <tr><th scope="row">5 часов</th><td data-price="hall-day-5h">6 000 ₸</td><td data-price="hall-eve-5h">8 000 ₸</td></tr>
+                  <tr class="night"><th scope="row">Ночь<small>23:00–08:00</small></th><td colspan="2" data-price="hall-night">9 000 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="zone zone--p2">
+            <header class="zone-head">
+              <h3>VIP-комната</h3>
+              <p class="zone-spec">Отдельная комната · PS5 · телевизор 75″ · до 6 человек</p>
+            </header>
+            <div class="table-scroll">
+              <table class="prices">
+                <thead>
+                  <tr>
+                    <th scope="col">Время</th>
+                    <th scope="col">Днём<small>будни 12:00–17:00</small></th>
+                    <th scope="col">Вечером<small>после 17:00, выходные и праздники</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1 час</th><td data-price="vip-day-1h">2 500 ₸</td><td data-price="vip-eve-1h">3 500 ₸</td></tr>
+                  <tr><th scope="row">3 часа</th><td data-price="vip-day-3h">7 000 ₸</td><td data-price="vip-eve-3h">9 500 ₸</td></tr>
+                  <tr><th scope="row">5 часов</th><td data-price="vip-day-5h">11 000 ₸</td><td data-price="vip-eve-5h">15 000 ₸</td></tr>
+                  <tr class="night"><th scope="row">Ночь<small>23:00–08:00</small></th><td colspan="2" data-price="vip-night">17 000 ₸</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="price-extra">
+          <div>
+            <h3>Дополнительно</h3>
+            <ul class="leaders">
+              <li><span>Третий и четвёртый геймпад</span><span class="dots"></span><b>бесплатно</b></li>
+              <li><span>Шлем PS VR2</span><span class="dots"></span><b>2 500 ₸ / час</b></li>
+              <li><span>Руль с педалями</span><span class="dots"></span><b>1 200 ₸ / час</b></li>
+              <li><span>День рождения в VIP-комнате, 4 часа, пицца и напитки на 6 человек</span><span class="dots"></span><b>от 27 000 ₸</b></li>
+              <li><span>Напитки и снеки</span><span class="dots"></span><b>в баре</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Как считаем время</h3>
+            <ul class="rules">
+              <li>Время идёт с момента, когда вы взяли геймпад.</li>
+              <li><b>Пакет на 3 или 5 часов</b> стоит по тарифу на момент начала. Начали в будни в 16:00, значит платите дневную цену, даже если закончите вечером.</li>
+              <li><b>Без пакета и сверх пакета</b> считаем поминутно по тарифу текущего часа.</li>
+              <li><b>Праздничные дни</b> считаются как выходные.</li>
+              <li><b>Ночной пакет</b> бронируется по телефону, без предоплаты. В 22:00 администратор перезвонит, чтобы подтвердить бронь.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Правила и частые вопросы</h2>
+        </div>
+        <dl class="faq">
+          <div>
+            <dt>Можно прийти без брони?</dt>
+            <dd>Да, если есть свободное место. С бронью место точно будет ждать вас.</dd>
+          </div>
+          <div>
+            <dt>Сколько человек на одно место?</dt>
+            <dd>В общем зале до 4, в VIP-комнате до 6. Платите за приставку, а не за каждого.</dd>
+          </div>
+          <div>
+            <dt>С какого возраста?</dt>
+            <dd>До 22:00 пускаем с 14 лет. После 22:00 только с 18 лет или вместе с родителями. Администратор может попросить документ.</dd>
+          </div>
+          <div>
+            <dt>Как оплатить?</dt>
+            <dd>На месте: картой, наличными или через Kaspi QR.</dd>
+          </div>
+          <div>
+            <dt>Как отменить или перенести бронь?</dt>
+            <dd>Позвоните или напишите в WhatsApp. Предоплаты нет, поэтому отмена бесплатная.</dd>
+          </div>
+          <div>
+            <dt>Опаздываю, что делать?</dt>
+            <dd>Место держим 15 минут после времени брони. Если задерживаетесь дольше, напишите нам, и мы постараемся подождать.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--contacts" id="contacts">
+      <div class="wrap contacts">
+        <div class="contacts-main">
+          <h2>Как нас найти</h2>
+          <p class="address">г. Алматы, ул. Примерная, д. 1</p>
+          <p class="muted">Вход со двора, второй этаж. Над дверью вывеска «The SPOT».</p>
+          <!-- Фото: замените блок на <img src="photos/entrance.jpg" alt="Вход в клуб со двора"> -->
+          <figure class="photo">
+            <div class="photo-slot">Фото входа со двора</div>
+          </figure>
+          <a class="btn btn-ghost" href="https://yandex.kz/maps/?text=Алматы,+ул.+Примерная,+д.+1" target="_blank" rel="noopener" data-goal="map">Открыть в Яндекс Картах</a>
+        </div>
+        <dl class="contacts-info">
+          <div>
+            <dt>Часы работы</dt>
+            <dd>Каждый день, 12:00–08:00</dd>
+          </div>
+          <div>
+            <dt>Телефон для брони</dt>
+            <dd class="phone-line">
+              <a class="phone" id="phone" href="tel:+77000000000" data-goal="call">+7 (700) 000-00-00</a>
+              <button class="copy" id="copy-phone" type="button">Скопировать</button>
+            </dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a class="btn btn-ghost" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20забронировать%20место" target="_blank" rel="noopener" data-goal="whatsapp">Написать в WhatsApp</a></dd>
+          </div>
+          <div>
+            <dt>Как забронировать</dt>
+            <dd>Позвоните или напишите в WhatsApp: скажите время, зал и сколько вас будет. Не дозвонились, значит напишите, и мы перезвоним.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 PS-клуб «The SPOT», Алматы · ИП Фамилия И. О., ИИН/БИН 000000000000</span>
+      <span>Тестовая версия: название, адрес, телефон, реквизиты и цены условные.</span>
+    </div>
+  </footer>
+
+  <div class="callbar">
+    <a class="btn btn-primary" href="tel:+77000000000" data-goal="call">Позвонить</a>
+    <a class="btn btn-ghost" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20забронировать%20место" target="_blank" rel="noopener" data-goal="whatsapp">WhatsApp</a>
+    <span class="callbar-note">С 12:00 до 08:00</span>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    // Цена берётся из таблицы прайса, поэтому менять её нужно только там
+    var refs = document.querySelectorAll("[data-price-ref]");
+    for (var i = 0; i < refs.length; i++) {
+      var src = document.querySelector('[data-price="' + refs[i].getAttribute("data-price-ref") + '"]');
+      if (src) refs[i].textContent = src.textContent;
+    }
+
+    // Цели Яндекс Метрики: заработают, когда на сайт поставят счётчик и впишут его номер сюда
+    var METRIKA_ID = null;
+    function goal(name) {
+      if (METRIKA_ID && typeof window.ym === "function") window.ym(METRIKA_ID, "reachGoal", name);
+    }
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest ? e.target.closest("[data-goal]") : null;
+      if (el) goal(el.getAttribute("data-goal"));
+    });
+
+    // Netlify дописывает свой скрипт в конец страницы. Если это бесплатный тариф со значком, освобождаем под значок место
+    function checkHostBadge() {
+      if (document.querySelector('script[data-nf-variant="public"][data-account-tier="free"]')) {
+        document.documentElement.classList.add("host-badge");
+      }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", checkHostBadge);
+    else checkHostBadge();
+
+    var btn = document.getElementById("copy-phone");
+    var phone = document.getElementById("phone");
+    var label = btn.textContent;
+    function flash(text) {
+      btn.textContent = text;
+      setTimeout(function () { btn.textContent = label; }, 2000);
+    }
+    function selectPhone() {
+      var range = document.createRange();
+      range.selectNodeContents(phone);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      flash("Номер выделен");
+    }
+    btn.addEventListener("click", function () {
+      goal("copy_phone");
+      try {
+        navigator.clipboard.writeText(phone.textContent.trim()).then(function () { flash("Скопировано"); }, selectPhone);
+      } catch (e) {
+        selectPhone();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
