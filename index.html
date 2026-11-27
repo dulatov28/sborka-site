@@ -1,0 +1,1934 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Cpath d='M9 11l5 5-5 5' stroke='%23FF5B33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cline x1='16' y1='21' x2='23' y2='21' stroke='%23F5F4EF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<!-- seo:start -->
+<!-- Пока на сайте тестовые контакты, поисковики его не индексируют. Удалите эту строку, когда впишете реальные данные -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Команда программистов «Сборка»: пишем быстрые лендинги, сайты для бизнеса и веб-сервисы чистым кодом. Без конструкторов, с фиксированной ценой и передачей исходников.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_KZ">
+<meta property="og:title" content="Сборка — команда разработчиков сайтов под ключ">
+<meta property="og:description" content="Пишем быстрые сайты чистым кодом: лендинги от 5 дней, многостраничные сайты и веб-сервисы. Фиксированная цена, адаптив и исходники в Git.">
+<meta property="og:image" content="assets/ps-club-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Сборка — разработка сайтов",
+  "description": "Команда программистов: разработка быстрых лендингов, сайтов для бизнеса и веб-сервисов чистым кодом.",
+  "telephone": "+7 700 000-00-00",
+  "email": "hello@sborka.dev",
+  "areaServed": "Алматы, Казахстан и удалённо по всему миру"
+}
+</script>
+<!-- seo:end -->
+
+<title>Сборка — команда программистов · Делаем быстрые сайты под ключ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+
+<script>
+  // Применяем сохранённую тему до отрисовки, чтобы не было мигания
+  (function () {
+    try {
+      var saved = localStorage.getItem("sborka-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  /*
+    Стиль: инженерный минимализм. Тёплая бумага + графит + сигнальный оранжевый.
+    Всё в одном файле без внешних фреймворков.
+  */
+  :root {
+    --bg: #F5F4EF;
+    --surface: #FFFFFF;
+    --surface-alt: #ECEAE2;
+    --fg: #121316;
+    --muted: #555864;
+    --line: #DBD8CE;
+    --line-strong: #121316;
+    --accent: #D93D16;
+    --accent-hover: #BA310E;
+    --on-accent: #FFFFFF;
+    --ok: #15803D;
+    --ok-bg: rgba(21, 128, 61, 0.11);
+    --code-bg: #111318;
+    --code-surface: #1A1D24;
+    --code-fg: #ECEFF4;
+    --code-muted: #9097A8;
+    --code-line: #2B2F3B;
+    --code-accent: #FF6B47;
+    --code-green: #4ADE80;
+    --code-blue: #7DD3FC;
+    --dot: rgba(18, 19, 22, 0.08);
+    --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+    --font-body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --radius: 14px;
+    --radius-lg: 20px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D0E12;
+      --surface: #15171E;
+      --surface-alt: #1D202A;
+      --fg: #F1F0EA;
+      --muted: #9B9FAD;
+      --line: #272B36;
+      --line-strong: #F1F0EA;
+      --accent: #FF5B33;
+      --accent-hover: #FF7350;
+      --on-accent: #0D0E12;
+      --ok: #4ADE80;
+      --ok-bg: rgba(74, 222, 128, 0.12);
+      --code-bg: #08090C;
+      --code-surface: #111319;
+      --code-line: #222631;
+      --dot: rgba(241, 240, 234, 0.08);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0D0E12;
+    --surface: #15171E;
+    --surface-alt: #1D202A;
+    --fg: #F1F0EA;
+    --muted: #9B9FAD;
+    --line: #272B36;
+    --line-strong: #F1F0EA;
+    --accent: #FF5B33;
+    --accent-hover: #FF7350;
+    --on-accent: #0D0E12;
+    --ok: #4ADE80;
+    --ok-bg: rgba(74, 222, 128, 0.12);
+    --code-bg: #08090C;
+    --code-surface: #111319;
+    --code-line: #222631;
+    --dot: rgba(241, 240, 234, 0.08);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { overflow-x: clip; }
+  .wrap {
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { margin: 0; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px var(--ok-bg);
+    flex: none;
+  }
+
+  /* ---------- Кнопки ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font: 600 0.96rem/1.2 var(--font-body);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-dark { background: var(--fg); color: var(--bg); }
+  .btn-dark:hover { opacity: 0.9; }
+  .btn-ghost { border-color: var(--line); color: var(--fg); background: transparent; }
+  .btn-ghost:hover { border-color: var(--fg); }
+  .btn-sm { min-height: 38px; padding: 8px 16px; font-size: 0.875rem; }
+
+  /* ---------- Шапка ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--fg);
+    color: var(--bg);
+    flex: none;
+  }
+  .brand-mark svg { width: 20px; height: 20px; display: block; }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    font-weight: 500;
+    font-size: 0.94rem;
+  }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 4px;
+    transition: color 0.15s ease;
+  }
+  .nav a:hover { color: var(--fg); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--fg); }
+  .theme-toggle svg { width: 17px; height: 17px; }
+
+  @media (max-width: 860px) {
+    .nav { order: 3; width: 100%; justify-content: flex-start; gap: 6px 18px; padding-top: 6px; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .header-cta { display: none; }
+  }
+
+  /* ---------- Первый экран ---------- */
+  .hero {
+    position: relative;
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 48px;
+    padding-block: clamp(40px, 6vw, 84px);
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+  .hero h1 { font-size: clamp(1.7rem, 4.4vw, 3.25rem); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 35em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 6px;
+  }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-facts b { color: var(--fg); font-weight: 600; }
+
+  /* Интерактивное окно разработки в первом экране */
+  .workbench {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border: 1px solid var(--code-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 56px -24px rgba(0, 0, 0, 0.35);
+    min-width: 0;
+  }
+  .wb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--code-surface);
+    border-bottom: 1px solid var(--code-line);
+  }
+  .wb-dots { display: inline-flex; gap: 6px; }
+  .wb-dots i { width: 10px; height: 10px; border-radius: 50%; background: #383D4C; display: block; }
+  .wb-dots i:first-child { background: #FF5F56; }
+  .wb-dots i:nth-child(2) { background: #FFBD2E; }
+  .wb-dots i:nth-child(3) { background: #27C93F; }
+  .wb-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--code-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .wb-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(74, 222, 128, 0.14);
+    color: var(--code-green);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    flex: none;
+  }
+  .wb-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--code-line);
+    background: var(--code-surface);
+    padding-inline: 12px;
+    gap: 4px;
+  }
+  .wb-tab {
+    appearance: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--code-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .wb-tab:hover { color: var(--code-fg); }
+  .wb-tab[aria-selected="true"] {
+    color: var(--code-fg);
+    border-bottom-color: var(--code-accent);
+  }
+  .wb-body {
+    padding: 20px;
+    min-height: 274px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .wb-panel[hidden] { display: none; }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .score-box {
+    background: var(--code-surface);
+    border: 1px solid var(--code-line);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .score-box b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--code-green);
+    font-variant-numeric: tabular-nums;
+  }
+  .score-box span {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--code-muted);
+    text-transform: uppercase;
+  }
+
+  .build-log {
+    margin: 0;
+    padding: 14px;
+    list-style: none;
+    background: var(--code-surface);
+    border: 1px solid var(--code-line);
+    border-radius: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .build-log .ok { color: var(--code-green); }
+  .build-log .dim { color: var(--code-muted); }
+  .build-log .hi { color: var(--code-accent); }
+
+  .code-block {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    color: var(--code-fg);
+  }
+  .c-k { color: var(--code-accent); }
+  .c-s { color: var(--code-green); }
+  .c-a { color: var(--code-blue); }
+  .c-c { color: var(--code-muted); }
+
+  .spec-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+  .spec-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px dashed var(--code-line);
+  }
+  .spec-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .spec-list span { color: var(--code-muted); }
+  .spec-list b { color: var(--code-fg); font-weight: 600; text-align: right; }
+
+  .wb-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--code-line);
+    background: var(--code-surface);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--code-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .wb-foot b { color: var(--code-fg); }
+
+  @media (max-width: 920px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 560px) {
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+    .wb-body { padding: 16px; }
+  }
+
+  /* ---------- Общие разделы ---------- */
+  .section { padding-block: clamp(56px, 7.5vw, 96px); }
+  .section--alt {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 44em;
+    margin-bottom: 40px;
+  }
+  .section-head h2 { font-size: clamp(1.55rem, 3.2vw, 2.35rem); }
+  .section-head p { font-size: 1.05rem; color: var(--muted); }
+
+  /* ---------- Услуги и принципы ---------- */
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    min-width: 0;
+  }
+  .card-tag {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card h3 { font-size: 1.18rem; }
+  .card p { color: var(--muted); font-size: 0.96rem; }
+  .card-list {
+    margin: 4px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+  .card-list li {
+    position: relative;
+    padding-left: 18px;
+  }
+  .card-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+
+  .stats {
+    list-style: none;
+    margin: 56px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px 24px;
+  }
+  .stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 2px solid var(--line-strong);
+    min-width: 0;
+  }
+  .stats b {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats span { color: var(--muted); font-size: 0.94rem; }
+
+  @media (max-width: 900px) {
+    .cards-3 { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- Портфолио / Реальный кейс ---------- */
+  .case-featured {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 36px;
+    align-items: start;
+    padding: 28px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .browser-frame {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #0E0F1F;
+    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #171928;
+    border-bottom: 1px solid #26293D;
+    color: #9CA0BA;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .browser-url {
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #0E101C;
+    color: #D7DAF0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .browser-img {
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  .case-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .case-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .case-body h3 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+  .case-desc { color: var(--muted); font-size: 0.98rem; }
+
+  .case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .case-metrics div { display: flex; flex-direction: column; gap: 3px; }
+  .case-metrics b {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .case-metrics span { font-size: 0.82rem; color: var(--muted); }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tags li {
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--fg);
+  }
+
+  .case-details {
+    margin-top: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .case-details summary {
+    padding: 12px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .case-details summary::-webkit-details-marker { display: none; }
+  .case-details summary::after {
+    content: "+";
+    font-size: 1.1rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .case-details[open] summary::after { content: "−"; }
+  .case-details-body {
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .case-details-body b { color: var(--fg); }
+  .case-details-body code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--surface-alt);
+    color: var(--fg);
+  }
+
+  .more-cases {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .mini-case {
+    padding: 22px 24px;
+    border: 1.5px dashed var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mini-case h3 { font-size: 1.08rem; }
+  .mini-case p { color: var(--muted); font-size: 0.93rem; }
+  .mini-case-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .mini-case-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mini-case-foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 920px) {
+    .case-featured { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
+    .more-cases { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Процесс работы ---------- */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .steps li {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .steps h3 { font-size: 1.08rem; }
+  .steps p { color: var(--muted); font-size: 0.93rem; }
+
+  @media (max-width: 960px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Цены и калькулятор ---------- */
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .tier {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    min-width: 0;
+  }
+  .tier--featured {
+    border-color: var(--accent);
+    box-shadow: inset 0 4px 0 0 var(--accent);
+  }
+  .tier-head { display: flex; flex-direction: column; gap: 6px; }
+  .tier-head h3 { font-size: 1.25rem; }
+  .tier-sub { color: var(--muted); font-size: 0.92rem; }
+  .tier-price {
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding-top: 6px;
+  }
+  .tier-time {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: -10px;
+  }
+  .tier ul {
+    margin: 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+  .tier li { position: relative; padding-left: 18px; }
+  .tier li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--ok);
+    font-weight: 700;
+  }
+  .tier .btn { margin-top: auto; width: 100%; }
+
+  /* Калькулятор оценки */
+  .calc {
+    margin-top: 32px;
+    padding: 28px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .calc-controls { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .calc-controls h3 { font-size: 1.2rem; }
+  .calc-group { display: flex; flex-direction: column; gap: 10px; }
+  .calc-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill-radio {
+    position: relative;
+  }
+  .pill-radio input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pill-radio span {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 15px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .pill-radio input:checked + span {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .pill-radio input:focus-visible + span {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .check-item input {
+    margin-top: 3px;
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .check-item small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .calc-result {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .calc-total {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .calc-meta {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .calc-meta b { color: var(--fg); }
+  .calc-note { font-size: 0.86rem; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .tiers { grid-template-columns: 1fr; }
+    .calc { grid-template-columns: 1fr; padding: 20px; }
+  }
+  @media (max-width: 560px) {
+    .check-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Частые вопросы ---------- */
+  .faq {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 56px;
+  }
+  .faq > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 20px;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+  .faq dt { font-weight: 600; font-size: 1.04rem; }
+  .faq dd { margin: 0; color: var(--muted); font-size: 0.96rem; }
+  @media (max-width: 760px) { .faq { grid-template-columns: 1fr; } }
+
+  /* ---------- Контакты и форма ---------- */
+  .contacts {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 40px 56px;
+    align-items: start;
+  }
+  .contacts-info {
+    margin: 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+  .contacts-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .contacts-info dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contacts-info dd { margin: 0; font-size: 1.02rem; }
+  .contact-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .mono-link {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 1.15rem;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .mono-link:hover { color: var(--accent); }
+  .copy-btn {
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--fg);
+    font: 500 0.8rem/1.2 var(--font-body);
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--fg); }
+
+  .brief-card {
+    padding: 28px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .brief-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
+  .brief-card > p { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--fg);
+    font: 400 0.96rem/1.45 var(--font-body);
+    transition: border-color 0.15s ease;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .field textarea { resize: vertical; min-height: 112px; }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .form-status {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--ok);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .form-status[hidden] { display: none; }
+  .form-status strong { color: var(--ok); font-size: 0.96rem; }
+  .form-status pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 860px) {
+    .contacts { grid-template-columns: 1fr; }
+    .brief-card { padding: 20px; }
+  }
+
+  /* ---------- Подвал ---------- */
+  .site-footer {
+    background: var(--surface);
+  }
+  .site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-block: 24px 32px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  /* ---------- Нижняя панель на телефоне ---------- */
+  .callbar { display: none; }
+  @media (max-width: 720px) {
+    .page { padding-bottom: 78px; }
+    .callbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 10px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .callbar .btn { padding-inline: 12px; min-height: 44px; font-size: 0.92rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Сборка — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7l5 5-5 5" stroke="var(--accent)"></path>
+            <line x1="12" y1="17" x2="19" y2="17" stroke="currentColor"></line>
+          </svg>
+        </span>
+        Сборка
+      </a>
+
+      <nav class="nav" aria-label="Разделы сайта">
+        <a href="#services">Что делаем</a>
+        <a href="#work">Работы</a>
+        <a href="#process">Процесс</a>
+        <a href="#prices">Цены</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-right">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему оформления" title="Переключить тему">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#contacts">Обсудить сайт</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ПЕРВЫЙ ЭКРАН -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Команда программистов · Свободны под новый проект</p>
+          <h1>Напишем <em>быстрый сайт</em>, который работает на заявки.</h1>
+          <p class="lead">Мы — команда разработчиков. Проектируем и собираем сайты для бизнеса чистым кодом: без тяжёлых конструкторов, шаблонов и скрытых подписок.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contacts">Обсудить задачу</a>
+            <a class="btn btn-ghost" href="#work">Смотреть пример работы</a>
+          </div>
+          <div class="hero-facts">
+            <span>Старт от <b data-price-ref="tier-landing">120 000 ₸</b></span>
+            <span>Срок от <b>5 дней</b></span>
+            <span>Исходники <b>в вашем Git</b></span>
+          </div>
+        </div>
+
+        <!-- Интерактивная панель разработчика -->
+        <div class="workbench" aria-label="Показатели качества нашей разработки">
+          <div class="wb-top">
+            <span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="wb-title">sborka / production-build</span>
+            <span class="wb-live">● 200 OK</span>
+          </div>
+
+          <div class="wb-tabs" role="tablist" aria-label="Режим просмотра">
+            <button class="wb-tab" role="tab" aria-selected="true" aria-controls="panel-result" id="tab-result" type="button">Результат</button>
+            <button class="wb-tab" role="tab" aria-selected="false" aria-controls="panel-code" id="tab-code" type="button">Код</button>
+            <button class="wb-tab" role="tab" aria-selected="false" aria-controls="panel-specs" id="tab-specs" type="button">Стандарты</button>
+          </div>
+
+          <div class="wb-body">
+            <div class="wb-panel" id="panel-result" role="tabpanel" aria-labelledby="tab-result">
+              <div class="score-grid">
+                <div class="score-box"><b>100</b><span>Скорость</span></div>
+                <div class="score-box"><b>100</b><span>Доступность</span></div>
+                <div class="score-box"><b>100</b><span>Практики</span></div>
+                <div class="score-box"><b>100</b><span>SEO</span></div>
+              </div>
+              <ul class="build-log">
+                <li><span class="ok">✓</span> <span class="dim">HTML / CSS / JS:</span> <b>38 КБ</b> без лишних фреймворков</li>
+                <li><span class="ok">✓</span> <span class="dim">Первый экран:</span> <b>0.38 с</b> даже на мобильном 4G</li>
+                <li><span class="ok">✓</span> <span class="dim">Адаптив:</span> проверено от 320px до 4K + Dark Mode</li>
+                <li><span class="hi">→</span> <b>Деплой завершён.</b> Сайт готов принимать заявки.</li>
+              </ul>
+            </div>
+
+            <div class="wb-panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+<pre class="code-block"><code><span class="c-c">&lt;!-- Чистая семантика и автосинхронизация цен --&gt;</span>
+<span class="c-k">&lt;section</span> <span class="c-a">id</span>=<span class="c-s">"prices"</span><span class="c-k">&gt;</span>
+  <span class="c-k">&lt;td</span> <span class="c-a">data-price</span>=<span class="c-s">"landing"</span><span class="c-k">&gt;</span>120 000 ₸<span class="c-k">&lt;/td&gt;</span>
+<span class="c-k">&lt;/section&gt;</span>
+
+<span class="c-c"># .gitlab-ci.yml — автодеплой за 12 секунд</span>
+<span class="c-a">pages</span>:
+  <span class="c-a">stage</span>: <span class="c-s">deploy</span>
+  <span class="c-a">script</span>: [<span class="c-s">"mkdir -p public"</span>, <span class="c-s">"cp -r index.html assets public/"</span>]
+  <span class="c-a">rules</span>: [{ <span class="c-a">if</span>: <span class="c-s">'$CI_COMMIT_BRANCH == "main"'</span> }]</code></pre>
+            </div>
+
+            <div class="wb-panel" id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" hidden>
+              <ul class="spec-list">
+                <li><span>Зависимости</span><b>0 тяжёлых плагинов</b></li>
+                <li><span>SEO и соцсети</span><b>Meta + OG + Schema.org</b></li>
+                <li><span>Хостинг и SSL</span><b>Бесплатный CDN + HTTPS</b></li>
+                <li><span>Права на проект</span><b>100% кода у клиента</b></li>
+                <li><span>Поддержка после старта</span><b>30 дней бесплатно</b></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="wb-foot">
+            <span>Стек: <b>HTML / CSS / JS / Node / Python</b></span>
+            <span>Отвечаем за <b>1 час</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЧТО ДЕЛАЕМ -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Услуги</p>
+          <h2>Делаем сайты под реальную задачу бизнеса</h2>
+          <p>Не продаём «уникальный дизайн ради дизайна». Продумываем структуру, пишем понятные тексты и собираем быстрый сайт, который удобно открыть с телефона.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <span class="card-tag">01 · Быстрый запуск</span>
+            <h3>Лендинг под заявки</h3>
+            <p>Одностраничный сайт для локального бизнеса, услуг, клуба, студии или запуска рекламы. Всё главное — на одном дыхании.</p>
+            <ul class="card-list">
+              <li>Понятный оффер, прайс и ответы на вопросы</li>
+              <li>Кнопки звонка, WhatsApp и Telegram на первом экране</li>
+              <li>Мобильная панель связи внизу экрана</li>
+              <li>Готовность за 5–7 рабочих дней</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">02 · Для компании</span>
+            <h3>Многостраничный сайт</h3>
+            <p>Сайт с несколькими разделами, каталогом услуг или товаров, кейсами и SEO-структурой под органический поиск Google и Яндекса.</p>
+            <ul class="card-list">
+              <li>Отдельные страницы под ключевые запросы</li>
+              <li>Удобное редактирование текстов и прайса</li>
+              <li>Подключение Яндекс Метрики, GA4 и CRM</li>
+              <li>Высокая скорость работы на любом устройстве</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">03 · Кастом</span>
+            <h3>Веб-сервисы и интеграции</h3>
+            <p>Когда конструкторы уже не справляются: калькуляторы, онлайн-запись, личные кабинеты, Telegram-боты и интеграции по API.</p>
+            <ul class="card-list">
+              <li>Интерактивные расчёты и формы бронирования</li>
+              <li>Автоматическая отправка заявок в Telegram / CRM</li>
+              <li>Чистая архитектура с возможностью роста</li>
+              <li>Документация и передача репозитория</li>
+            </ul>
+          </article>
+        </div>
+
+        <ul class="stats">
+          <li><b>&lt; 0.5 с</b><span>открывается первый экран — клиенты не закрывают вкладку из-за тормозов</span></li>
+          <li><b>0 ₸/мес</b><span>за аренду конструктора: сайт можно разместить на бесплатном хостинге</span></li>
+          <li><b>100%</b><span>исходного кода, домена и доступов принадлежат только вам</span></li>
+          <li><b>30 дней</b><span>гарантийной поддержки после запуска, если нужно что-то поправить</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ПРИМЕР НАШЕЙ РАБОТЫ -->
+    <section class="section section--alt" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Портфолио</p>
+          <h2>Пример нашей работы</h2>
+          <p>Показываем не красивые рендеры из Figma, а реальный собранный проект с живым кодом и продуманной архитектурой.</p>
+        </div>
+
+        <article class="case-featured">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-url">ps-club · index.html</span>
+              <span>38 КБ</span>
+            </div>
+            <!-- Превью реального проекта из Ps-Club -->
+            <img class="browser-img" src="assets/ps-club-preview.png" alt="Обложка сайта PS-клуба «Второй игрок» (The SPOT): PlayStation 5 по часам, 1P и 2P" width="1200" height="630" loading="lazy">
+          </div>
+
+          <div class="case-body">
+            <span class="case-badge">● Реальный кейс</span>
+            <h3>PS-клуб «The SPOT» (Второй игрок)</h3>
+            <p class="case-desc">Сайт для PlayStation 5 клуба в Алматы. Главная цель — за 10 секунд показать зал, тарифы днём/вечером/ночью и сразу дать клиенту позвонить или написать в WhatsApp без лишних кликов.</p>
+
+            <div class="case-metrics">
+              <div><b>38 КБ</b><span>вес всей страницы</span></div>
+              <div><b>0</b><span>лишних библиотек</span></div>
+              <div><b>5 дней</b><span>срок разработки</span></div>
+            </div>
+
+            <ul class="tags" aria-label="Технологии проекта">
+              <li>HTML5 / CSS3</li>
+              <li>Vanilla JS</li>
+              <li>Dark / Light Mode</li>
+              <li>Schema.org SEO</li>
+              <li>GitLab CI / Netlify</li>
+              <li>Mobile Callbar</li>
+            </ul>
+
+            <details class="case-details">
+              <summary>Что под капотом (инженерный разбор)</summary>
+              <div class="case-details-body">
+                <p><b>Единый источник цен:</b> владелец меняет цену только в таблице (<code>data-price</code>) — и цифры в шапке и на первом экране обновляются автоматически.</p>
+                <p><b>Мобильный фокус:</b> фиксированная нижняя панель связи с учётом системных отступов iOS/Android и копирование номера в один клик.</p>
+                <p><b>Полная готовность к запуску:</b> настроены Open Graph обложка для соцсетей, разметка <code>EntertainmentBusiness</code> для поисковиков, цели Яндекс Метрики и автодеплой через <code>.gitlab-ci.yml</code>.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- Новые проекты можно добавлять сюда, заменив карточки ниже на реальные скриншоты -->
+        <div class="more-cases">
+          <article class="mini-case">
+            <span class="eyebrow">Свободный слот · Формат #2</span>
+            <h3>Сайт для кофейни, барбершопа, клиники или сервиса</h3>
+            <p>Соберём такой же быстрый сайт под вашу нишу: с прайсом, картой проезда, отзывами и мгновенной записью через мессенджер.</p>
+            <div class="mini-case-foot">
+              <span>Срок: 5–7 дней</span>
+              <a href="#contacts">Хочу такой же →</a>
+            </div>
+          </article>
+
+          <article class="mini-case">
+            <span class="eyebrow">Свободный слот · Формат #3</span>
+            <h3>Корпоративный сайт, каталог или веб-инструмент</h3>
+            <p>Многостраничный проект с калькулятором стоимости, интеграцией с Telegram-ботом и чистой SEO-структурой под рекламу.</p>
+            <div class="mini-case-foot">
+              <span>Срок: от 10 дней</span>
+              <a href="#contacts">Обсудить задачу →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК МЫ РАБОТАЕМ -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Процесс</p>
+          <h2>Понятные этапы без пропаданий и сюрпризов</h2>
+          <p>Вы видите прогресс на каждом шаге по тестовой ссылке в браузере, а не в последний вечер перед дедлайном.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <span class="step-num">01 / БРИФ</span>
+            <h3>Разбираем задачу</h3>
+            <p>Созваниваемся на 15 минут или списываемся в Telegram. Выясняем, что нужно клиенту, и в тот же день даём точную цену и срок.</p>
+          </li>
+          <li>
+            <span class="step-num">02 / СТРУКТУРА</span>
+            <h3>Прототип и текст</h3>
+            <p>Собираем логику экранов и помогаем сформулировать живой текст без штампов — чтобы посетитель сразу понял выгоду.</p>
+          </li>
+          <li>
+            <span class="step-num">03 / КОД</span>
+            <h3>Дизайн и сборка</h3>
+            <p>Верстаем чистым кодом, тестируем на iPhone и Android, подключаем тёмную тему, аналитику, формы и SEO-разметку.</p>
+          </li>
+          <li>
+            <span class="step-num">04 / ЗАПУСК</span>
+            <h3>Деплой и передача</h3>
+            <p>Привязываем ваш домен, настраиваем HTTPS и отдаём все исходники. Показываем, как за минуту поменять цены или фото.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ЦЕНЫ И КАЛЬКУЛЯТОР -->
+    <!-- Цены правьте в элементах с data-price — строка на первом экране обновится автоматически -->
+    <section class="section section--alt" id="prices">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Прайс-лист</p>
+          <h2>Честные цены без скрытых доплат</h2>
+          <p>Стоимость фиксируем до старта. Оплата в два этапа: 50% перед началом работы и 50% после того, как вы примете готовый сайт.</p>
+        </div>
+
+        <div class="tiers">
+          <article class="tier">
+            <div class="tier-head">
+              <h3>Лендинг</h3>
+              <p class="tier-sub">Для быстрого старта, рекламы и локального бизнеса</p>
+            </div>
+            <p class="tier-price">от <span data-price="tier-landing">120 000 ₸</span></p>
+            <p class="tier-time">Срок: 5–7 рабочих дней</p>
+            <ul>
+              <li>Уникальный дизайн без шаблонов</li>
+              <li>Адаптация под телефоны и планшеты</li>
+              <li>Кнопки WhatsApp, Telegram, звонок и карта</li>
+              <li>Базовое SEO + Open Graph + аналитика</li>
+              <li>Публикация на домене и передача кода</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contacts" data-preset="Лендинг (от 120 000 ₸)">Выбрать лендинг</a>
+          </article>
+
+          <article class="tier tier--featured">
+            <div class="tier-head">
+              <h3>Сайт компании</h3>
+              <p class="tier-sub">Многостраничный сайт с каталогом и SEO</p>
+            </div>
+            <p class="tier-price">от <span data-price="tier-business">250 000 ₸</span></p>
+            <p class="tier-time">Срок: 10–14 рабочих дней</p>
+            <ul>
+              <li>До 7–10 продуманных страниц</li>
+              <li>Светлая и тёмная темы оформления</li>
+              <li>Заявки напрямую в Telegram-бот или CRM</li>
+              <li>Расширенная SEO-разметка Schema.org</li>
+              <li>Инструкция по редактированию + 30 дней поддержки</li>
+            </ul>
+            <a class="btn btn-primary" href="#contacts" data-preset="Сайт компании (от 250 000 ₸)">Обсудить проект</a>
+          </article>
+
+          <article class="tier">
+            <div class="tier-head">
+              <h3>Веб-сервис</h3>
+              <p class="tier-sub">Сложный функционал, личный кабинет, API</p>
+            </div>
+            <p class="tier-price">от <span data-price="tier-app">450 000 ₸</span></p>
+            <p class="tier-time">Срок: от 3 недель</p>
+            <ul>
+              <li>Индивидуальная архитектура и бэкенд</li>
+              <li>Калькуляторы, онлайн-бронь, оплаты</li>
+              <li>Интеграция с внешними сервисами и ботами</li>
+              <li>Автодеплой (CI/CD) и документация</li>
+              <li>Сопровождение и развитие после релиза</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contacts" data-preset="Веб-сервис / кастом (от 450 000 ₸)">Запросить оценку</a>
+          </article>
+        </div>
+
+        <!-- Интерактивный калькулятор -->
+        <div class="calc" aria-label="Калькулятор ориентировочной стоимости">
+          <div class="calc-controls">
+            <div>
+              <h3>Прикиньте стоимость под вашу задачу</h3>
+              <p style="color: var(--muted); font-size: 0.94rem; margin-top: 6px;">Выберите формат и нужные опции — сразу покажем ориентир по бюджету и срокам.</p>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">1. Формат сайта</span>
+              <div class="pill-row">
+                <label class="pill-radio">
+                  <input type="radio" name="calc-type" value="landing" data-cost="120000" data-days-min="5" data-days-max="7" data-label="Лендинг" checked>
+                  <span>Лендинг</span>
+                </label>
+                <label class="pill-radio">
+                  <input type="radio" name="calc-type" value="business" data-cost="250000" data-days-min="10" data-days-max="14" data-label="Сайт компании">
+                  <span>Сайт компании</span>
+                </label>
+                <label class="pill-radio">
+                  <input type="radio" name="calc-type" value="app" data-cost="450000" data-days-min="20" data-days-max="30" data-label="Веб-сервис">
+                  <span>Веб-сервис</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <span class="calc-label">2. Дополнительные задачи</span>
+              <div class="check-grid">
+                <label class="check-item">
+                  <input type="checkbox" class="calc-opt" data-cost="30000" data-days="2" data-label="Тексты под ключ">
+                  <span>Тексты и структура под ключ<small>+30 000 ₸ · +2 дня</small></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="calc-opt" data-cost="25000" data-days="1" data-label="Заявки в Telegram / CRM">
+                  <span>Заявки в Telegram-бот / CRM<small>+25 000 ₸ · +1 день</small></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" class="calc-opt" data-cost="45000" data-days="3" data-label="Калькулятор или онлайн-запись">
+                  <span>Калькулятор или онлайн-запись<small>+45 000 ₸ · +3 дня</small></span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="calc-urgent" data-label="Срочный запуск">
+                  <span>Срочный запуск<small>+25% к бюджету · быстрее на 30%</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <span class="eyebrow">Ориентировочная оценка</span>
+            <div class="calc-total" id="calc-price">от 120 000 ₸</div>
+            <p class="calc-meta">Срок разработки: <b id="calc-days">5–7 дней</b></p>
+            <p class="calc-note" id="calc-summary">Выбрано: Лендинг.</p>
+            <button class="btn btn-primary" id="calc-apply" type="button">Перенести расчёт в заявку ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЧАСТЫЕ ВОПРОСЫ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Частые вопросы</h2>
+        </div>
+
+        <dl class="faq">
+          <div>
+            <dt>Что нужно от нас, чтобы начать?</dt>
+            <dd>Достаточно рассказать своими словами, чем занимается бизнес и зачем вам сайт. Если есть прайс, логотип или фото — отлично. Если нет, подскажем, что собрать, и поможем с текстами.</dd>
+          </div>
+          <div>
+            <dt>Сколько стоит содержание сайта после запуска?</dt>
+            <dd>Только продление вашего домена (~5 000–8 000 ₸ в год). Статичные сайты мы разворачиваем на надёжном бесплатном хостинге вроде GitLab Pages, Cloudflare Pages или Netlify — без ежемесячной платы за конструктор.</dd>
+          </div>
+          <div>
+            <dt>Сможем ли мы сами менять цены и тексты?</dt>
+            <dd>Да. Мы делаем код аккуратным и с понятными комментариями, а при необходимости подключаем простую админку. Либо вы просто пишете нам в Telegram — мелкие правки занимают 5 минут.</dd>
+          </div>
+          <div>
+            <dt>Вы делаете дизайн или только программируете?</dt>
+            <dd>Делаем всё под ключ: от структуры и визуального стиля до вёрстки, программирования и запуска. Если у вас уже есть готовый макет в Figma — тоже аккуратно сверстаем его один в один.</dd>
+          </div>
+          <div>
+            <dt>Как проходит оплата?</dt>
+            <dd>50% предоплата перед стартом и 50% после того, как вы проверите и примете готовый сайт на тестовой ссылке. Можно оплатить переводом, на счёт ИП или через Kaspi.</dd>
+          </div>
+          <div>
+            <dt>Работаете только в Алматы?</dt>
+            <dd>Нет, работаем полностью удалённо с клиентами из любого города Казахстана и других стран. Все обсуждения и демонстрации удобно проводить в Telegram, WhatsApp или на созвоне.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ И ЗАЯВКА -->
+    <section class="section section--alt" id="contacts">
+      <div class="wrap contacts">
+        <div>
+          <div class="section-head" style="margin-bottom: 12px;">
+            <p class="eyebrow">Связаться с нами</p>
+            <h2>Расскажите о проекте</h2>
+            <p>Ответим в течение часа в рабочее время, зададим пару уточняющих вопросов и назовём точную цену и сроки.</p>
+          </div>
+
+          <dl class="contacts-info">
+            <div>
+              <dt>Telegram (быстрее всего)</dt>
+              <dd class="contact-line">
+                <a class="mono-link" href="https://t.me/sborka_dev" target="_blank" rel="noopener">@sborka_dev</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Телефон / WhatsApp</dt>
+              <dd class="contact-line">
+                <a class="mono-link" id="phone-val" href="tel:+77000000000">+7 (700) 000-00-00</a>
+                <button class="copy-btn" type="button" data-copy="#phone-val">Скопировать</button>
+              </dd>
+            </div>
+            <div>
+              <dt>Почта</dt>
+              <dd class="contact-line">
+                <a class="mono-link" id="email-val" href="mailto:hello@sborka.dev">hello@sborka.dev</a>
+                <button class="copy-btn" type="button" data-copy="#email-val">Скопировать</button>
+              </dd>
+            </div>
+            <div>
+              <dt>Режим работы</dt>
+              <dd>Пн–Сб, 10:00–20:00 (GMT+5) · Алматы и удалённо</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="brief-card">
+          <h3>Быстрая заявка</h3>
+          <p>Заполните пару полей — сформируем аккуратный бриф и сразу откроем отправку в Telegram или WhatsApp.</p>
+
+          <form class="form" id="brief-form" novalidate>
+            <div class="field">
+              <label for="f-name">Как к вам обращаться</label>
+              <input id="f-name" name="name" type="text" placeholder="Например, Алексей" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-contact">Telegram, WhatsApp или телефон</label>
+              <input id="f-contact" name="contact" type="text" placeholder="@username или +7 700 000-00-00" required>
+            </div>
+            <div class="field">
+              <label for="f-task">Что нужно сделать</label>
+              <textarea id="f-task" name="task" placeholder="Кратко: какой бизнес, нужен лендинг или многостраничный сайт, желаемые сроки..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Подготовить заявку</button>
+              <a class="btn btn-ghost" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0." target="_blank" rel="noopener">Написать сразу в WhatsApp</a>
+            </div>
+          </form>
+
+          <div class="form-status" id="brief-status" hidden aria-live="polite">
+            <strong>Заявка готова к отправке!</strong>
+            <pre id="brief-preview"></pre>
+            <div class="form-actions">
+              <a class="btn btn-primary btn-sm" id="send-wa" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+              <a class="btn btn-dark btn-sm" id="send-tg" href="#" target="_blank" rel="noopener">Открыть Telegram</a>
+              <button class="btn btn-ghost btn-sm" id="copy-brief" type="button">Скопировать текст</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Команда разработчиков «Сборка» · Чистый код, быстрые сайты</span>
+      <span>Демо-версия: замените название, телефон, Telegram и почту на ваши перед публикацией.</span>
+    </div>
+  </footer>
+
+  <!-- Мобильная панель быстрой связи -->
+  <div class="callbar">
+    <a class="btn btn-primary" href="https://t.me/sborka_dev" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn btn-ghost" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    // 1. Замените контакты здесь один раз — форма и кнопки отправки подхватят их автоматически
+    var CONFIG = {
+      whatsappPhone: "77000000000",
+      telegramUser: "sborka_dev"
+    };
+
+    // 2. Автосинхронизация цен из блока тарифов (единый источник правды)
+    var priceRefs = document.querySelectorAll("[data-price-ref]");
+    for (var i = 0; i < priceRefs.length; i++) {
+      var src = document.querySelector('[data-price="' + priceRefs[i].getAttribute("data-price-ref") + '"]');
+      if (src) priceRefs[i].textContent = src.textContent;
+    }
+
+    // 3. Переключение светлой / тёмной темы
+    var themeBtn = document.getElementById("theme-toggle");
+    var themeIcon = document.getElementById("theme-icon");
+    function isDark() {
+      var explicit = document.documentElement.getAttribute("data-theme");
+      if (explicit === "dark") return true;
+      if (explicit === "light") return false;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function renderThemeIcon() {
+      if (isDark()) {
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      }
+    }
+    renderThemeIcon();
+    themeBtn.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("sborka-theme", next); } catch (e) {}
+      renderThemeIcon();
+    });
+
+    // 4. Вкладки в окне разработчика на первом экране
+    var tabs = document.querySelectorAll(".wb-tab");
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener("click", function () {
+        var targetId = this.getAttribute("aria-controls");
+        for (var j = 0; j < tabs.length; j++) {
+          var active = tabs[j] === this;
+          tabs[j].setAttribute("aria-selected", active ? "true" : "false");
+          var panel = document.getElementById(tabs[j].getAttribute("aria-controls"));
+          if (panel) panel.hidden = !active;
+        }
+      });
+    }
+
+    // 5. Калькулятор стоимости и сроков
+    var typeInputs = document.querySelectorAll('input[name="calc-type"]');
+    var optInputs = document.querySelectorAll(".calc-opt");
+    var urgentInput = document.getElementById("calc-urgent");
+    var calcPriceEl = document.getElementById("calc-price");
+    var calcDaysEl = document.getElementById("calc-days");
+    var calcSummaryEl = document.getElementById("calc-summary");
+    var calcApplyBtn = document.getElementById("calc-apply");
+    var taskTextarea = document.getElementById("f-task");
+    var currentEstimateText = "";
+
+    function formatPrice(num) {
+      return Math.round(num / 1000) * 1000;
+    }
+    function formatSpace(num) {
+      return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+
+    function recalc() {
+      var selected = document.querySelector('input[name="calc-type"]:checked');
+      if (!selected) return;
+      var cost = Number(selected.getAttribute("data-cost"));
+      var dMin = Number(selected.getAttribute("data-days-min"));
+      var dMax = Number(selected.getAttribute("data-days-max"));
+      var chosen = [selected.getAttribute("data-label")];
+
+      for (var k = 0; k < optInputs.length; k++) {
+        if (optInputs[k].checked) {
+          cost += Number(optInputs[k].getAttribute("data-cost"));
+          var extraDays = Number(optInputs[k].getAttribute("data-days"));
+          dMin += extraDays;
+          dMax += extraDays;
+          chosen.push(optInputs[k].getAttribute("data-label"));
+        }
+      }
+
+      if (urgentInput.checked) {
+        cost = formatPrice(cost * 1.25);
+        dMin = Math.max(3, Math.round(dMin * 0.7));
+        dMax = Math.max(dMin + 1, Math.round(dMax * 0.7));
+        chosen.push(urgentInput.getAttribute("data-label"));
+      }
+
+      var priceStr = "от " + formatSpace(cost) + " ₸";
+      var daysStr = dMin + "–" + dMax + " дн.";
+      calcPriceEl.textContent = priceStr;
+      calcDaysEl.textContent = daysStr;
+      calcSummaryEl.textContent = "Выбрано: " + chosen.join(" + ") + ".";
+      currentEstimateText = "Расчёт с сайта: " + chosen.join(" + ") + " (" + priceStr + ", ориентир " + daysStr + ").";
+    }
+
+    for (var r = 0; r < typeInputs.length; r++) typeInputs[r].addEventListener("change", recalc);
+    for (var o = 0; o < optInputs.length; o++) optInputs[o].addEventListener("change", recalc);
+    urgentInput.addEventListener("change", recalc);
+    recalc();
+
+    calcApplyBtn.addEventListener("click", function () {
+      taskTextarea.value = currentEstimateText + "\nО проекте: ";
+      document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
+      setTimeout(function () {
+        taskTextarea.focus();
+        taskTextarea.setSelectionRange(taskTextarea.value.length, taskTextarea.value.length);
+      }, 450);
+    });
+
+    // Подстановка выбранного тарифа в форму
+    var presetBtns = document.querySelectorAll("[data-preset]");
+    for (var p = 0; p < presetBtns.length; p++) {
+      presetBtns[p].addEventListener("click", function () {
+        var preset = this.getAttribute("data-preset");
+        if (!taskTextarea.value.trim()) {
+          taskTextarea.value = "Интересует формат: " + preset + ".\nО проекте: ";
+        }
+      });
+    }
+
+    // 6. Копирование контактов в буфер обмена
+    function copyText(text, btn) {
+      var orig = btn.textContent;
+      function done(label) {
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = orig; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done("Скопировано"); }, function () { done("Не вышло"); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          done("Скопировано");
+        } catch (e) {
+          done("Не вышло");
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    var copyBtns = document.querySelectorAll("[data-copy]");
+    for (var c = 0; c < copyBtns.length; c++) {
+      copyBtns[c].addEventListener("click", function () {
+        var el = document.querySelector(this.getAttribute("data-copy"));
+        if (el) copyText(el.textContent.trim(), this);
+      });
+    }
+
+    // 7. Обработка формы заявки (работает без бэкенда; при желании можно подключить webhook / Telegram Bot API)
+    var briefForm = document.getElementById("brief-form");
+    var briefStatus = document.getElementById("brief-status");
+    var briefPreview = document.getElementById("brief-preview");
+    var sendWa = document.getElementById("send-wa");
+    var sendTg = document.getElementById("send-tg");
+    var copyBriefBtn = document.getElementById("copy-brief");
+
+    briefForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("f-name").value.trim();
+      var contact = document.getElementById("f-contact").value.trim();
+      var task = taskTextarea.value.trim();
+
+      if (!name || !contact) {
+        if (!name) document.getElementById("f-name").focus();
+        else document.getElementById("f-contact").focus();
+        return;
+      }
+
+      var msg = "Заявка на разработку сайта\n" +
+        "Имя: " + name + "\n" +
+        "Контакт: " + contact + "\n" +
+        "Задача: " + (task || "Нужна консультация по сайту");
+
+      briefPreview.textContent = msg;
+      sendWa.href = "https://wa.me/" + CONFIG.whatsappPhone + "?text=" + encodeURIComponent(msg);
+      sendTg.href = "https://t.me/" + CONFIG.telegramUser + "?text=" + encodeURIComponent(msg);
+      briefStatus.hidden = false;
+      briefStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    copyBriefBtn.addEventListener("click", function () {
+      copyText(briefPreview.textContent, copyBriefBtn);
+    });
+  })();
+</script>
+</body>
+</html>
